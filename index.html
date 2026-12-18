@@ -77,6 +77,14 @@
     transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
   }
 
+  .clip {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 24px;
+    border-radius: 14px;
+  }
+
   .btn:hover {
     transform: translateY(-3px) scale(1.02);
     background: rgba(255, 255, 255, 0.16);
@@ -104,6 +112,18 @@
       <div class="nick">Канал: @zxcbinksUnPrime</div>
       <a class="btn" href="https://t.me/zxcbinksUnPrime" target="_blank">Открыть канал</a>
     </div>
+
+    <div class="link">
+      <div class="nick">Discord: zxcbinks_</div>
+      <a class="btn" href="#" id="discord">Скопировать ник Discord</a>
+    </div>
+
+    <div class="link">
+      <div class="nick">Steam</div>
+      <a class="btn" href="https://steamcommunity.com/profiles/76561199874786641/" target="_blank">Открыть Steam</a>
+    </div>
+
+    <video class="clip" src="4.mp4" autoplay loop muted playsinline></video>
   </div>
 
 <script>
@@ -139,6 +159,14 @@
     }
     requestAnimationFrame(draw);
   }
+
+  const dc = document.getElementById('discord');
+  dc.addEventListener('click', function (e) {
+    e.preventDefault();
+    navigator.clipboard.writeText('zxcbinks_');
+    dc.textContent = 'Ник скопирован';
+    setTimeout(function () { dc.textContent = 'Скопировать ник Discord'; }, 2000);
+  });
 
   window.addEventListener('resize', resize);
   resize();
